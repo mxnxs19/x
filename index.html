@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Consulta Placa</title>
+</head>
+<body>
+  <h1>Consulta Placa</h1>
+  <input type="text" id="placa" placeholder="Ex: KPPRI747">
+  <button onclick="consultar()">Consultar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    async function consultar() {
+      const placa = document.getElementById('placa').value;
+      if (!placa) return alert("Digite a placa");
+
+      const res = await fetch(`/.netlify/functions/consultarPlaca?placa=${placa}`);
+      const data = await res.json();
+      document.getElementById('resultado').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
